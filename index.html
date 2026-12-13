@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ona Tili Metod-Bank — Interaktiv O‘yinlar</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(circle at top, #0f172a 0%, #020617 100%);
+    color: #f8fafc;
+    padding: 28px 16px 48px;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 28px; }
+  .badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.16);
+    border: 1px solid rgba(16, 185, 129, 0.4);
+    color: #6ee7b7;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  h1 { margin: 12px 0 8px; font-size: clamp(24px, 4.5vw, 36px); }
+  header p { margin: 0 auto; max-width: 600px; color: #94a3b8; font-size: 15px; line-height: 1.6; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: rgba(30, 41, 59, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 20px;
+    padding: 20px;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(52, 211, 153, 0.55);
+    background: rgba(30, 41, 59, 0.95);
+  }
+  .icon { font-size: 36px; line-height: 1; }
+  .title { font-size: 17px; font-weight: 800; line-height: 1.3; }
+  .desc { font-size: 13px; color: #cbd5e1; line-height: 1.5; flex: 1; }
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: #10b981;
+    color: #052e16;
+    font-weight: 800;
+    font-size: 13px;
+  }
+  footer { text-align: center; margin-top: 32px; color: #64748b; font-size: 12px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="badge">Ona Tili Metod-Bank • 7 ta Interaktiv HTML5 O‘yin</span>
+      <h1>Ona tili fanidan interaktiv metodik o‘yinlar</h1>
+      <p>Ilmiy ish namoyishi va dars jarayoni uchun mustaqil ishlaydigan 7 ta HTML5 o‘yindan birini tanlang.</p>
+    </header>
+
+    <div class="grid">
+      <a class="card" href="./tom-ona-tili-ustasi.html">
+        <div class="icon">🐱</div>
+        <div class="title">Tom — Ona tili ustasi</div>
+        <div class="desc">Ovozli va mikrofonli 15 ta savol-javob hamda interaktiv mushukcha animatsiyasi.</div>
+        <span class="cta">O‘yinni ochish →</span>
+      </a>
+      <a class="card" href="./beauty-studio-ot.html">
+        <div class="icon">💄</div>
+        <div class="title">Beauty Studio — So‘zlar Makeoveri</div>
+        <div class="desc">Ot so‘z turkumi va grammatika bo‘yicha 6 bosqichli, 18 mashqli interaktiv studiya.</div>
+        <span class="cta">O‘yinni ochish →</span>
+      </a>
+      <a class="card" href="./baliq-tutish.html">
+        <div class="icon">🛥️</div>
+        <div class="title">Baliq tutish — Dengiz viktorinasi</div>
+        <div class="desc">Qayiqda baliq ovlash jarayonida 26 ta ona tili savoliga tezkor javob berish o‘yini.</div>
+        <span class="cta">O‘yinni ochish →</span>
+      </a>
+      <a class="card" href="./qushlar-parvozi.html">
+        <div class="icon">🐦</div>
+        <div class="title">Qushlar parvozi — Davomat o‘yini</div>
+        <div class="desc">60 tagacha o‘quvchi uchun animatsiyali sinf davomati va avtomatik hisobot tizimi.</div>
+        <span class="cta">O‘yinni ochish →</span>
+      </a>
+      <a class="card" href="./soz-ninja.html">
+        <div class="icon">⚔️</div>
+        <div class="title">So‘z Ninja — Turkumlarni kesish</div>
+        <div class="desc">Ot, sifat, fe’l, son va olmoshlarni tezkor saralab kesish arkada o‘yini.</div>
+        <span class="cta">O‘yinni ochish →</span>
+      </a>
+      <a class="card" href="./maqol-blast.html">
+        <div class="icon">🧱</div>
+        <div class="title">Maqol Blast — Jumboq va Maqollar</div>
+        <div class="desc">8×8 maydonda bloklar joylashtirib, o‘zbek xalq maqollarini davom ettirish o‘yini.</div>
+        <span class="cta">O‘yinni ochish →</span>
+      </a>
+      <a class="card" href="./mehnatkash-dehqonlar.html">
+        <div class="icon">🌾</div>
+        <div class="title">Mehnatkash dehqonlar — 3 jamoa</div>
+        <div class="desc">Sabzi, sholg‘om va kartoshka dehqonlari o‘rtasida 20 savolli guruh bellashuvi.</div>
+        <span class="cta">O‘yinni ochish →</span>
+      </a>
+    </div>
+
+    <footer>Ona Tili Metod-Bank • Statik HTML5 versiya</footer>
+  </div>
+</body>
+</html>
+

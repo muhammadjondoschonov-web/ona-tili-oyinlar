@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tom — Ona tili ustasi</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;font-family:"Trebuchet MS","Comic Sans MS",system-ui,sans-serif}
+#app{height:100%;display:flex;flex-direction:column;background:#ffd1e3;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+#hud{display:flex;flex-wrap:wrap;gap:6px;padding:8px;justify-content:center;align-items:center;background:linear-gradient(#7c4dff,#5e35d1);box-shadow:0 4px 10px #0004;z-index:5}
+.pill{background:#fff;border-radius:20px;padding:3px 10px;font-weight:800;font-size:clamp(12px,2.2vw,18px);box-shadow:0 3px 0 #0003;white-space:nowrap}
+#hbar{width:80px;height:12px;background:#ddd;border-radius:8px;overflow:hidden;display:inline-block;vertical-align:middle}
+#hfill{height:100%;width:70%;transition:width .4s,background .4s}
+#vol{width:70px;vertical-align:middle}
+#room{flex:1;min-height:0;position:relative;overflow:hidden;background:linear-gradient(#ffe0ef 0 68%,#d9a066 68%);transition:background .6s}
+#room.night{background:linear-gradient(#3a3568 0 68%,#7a5232 68%)}
+#room::before{content:"";position:absolute;left:0;right:0;top:68%;height:6px;background:#0002}
+#dark{position:absolute;inset:0;background:#000a;opacity:0;pointer-events:none;transition:opacity .5s;z-index:3}
+#room.off #dark{opacity:.5}
+.obj{position:absolute;cursor:pointer;font-size:clamp(30px,8vh,70px);transition:transform .2s;filter:drop-shadow(0 5px 3px #0005);z-index:2}
+.obj:active{transform:scale(1.3) rotate(8deg)}
+#win{left:5%;top:5%}#lamp{right:6%;top:3%}#bowl{left:7%;bottom:9%}#ball{right:9%;bottom:11%}
+#shelf{position:absolute;left:3%;top:30%;width:26%;font-size:clamp(18px,4.5vh,36px);z-index:2;line-height:1.1}
+#catwrap{position:absolute;left:50%;bottom:1%;height:90%;transform:translateX(-50%);z-index:2}
+#cat{height:100%;width:auto;overflow:visible;transform-origin:50% 100%;animation:bob 2.4s ease-in-out infinite;cursor:pointer;filter:drop-shadow(0 12px 8px #0004)}
+#cat.sad{animation-duration:4.5s}
+#cat.jump{animation:jump .8s ease-out}
+#cat.dance{animation:dance .6s ease-in-out infinite alternate}
+#cat.shake{animation:shake .5s}
+#cat.eat{animation:eat .35s 3}
+@keyframes bob{50%{transform:translateY(-5px) scale(1.01,.99)}}
+@keyframes jump{0%{transform:translateY(0) scale(1.08,.9)}40%{transform:translateY(-14%) scale(.95,1.08)}100%{transform:translateY(0)}}
+@keyframes dance{0%{transform:rotate(-8deg) translateY(0)}100%{transform:rotate(8deg) translateY(-6%)}}
+@keyframes shake{20%,60%{transform:translateX(-4%)}40%,80%{transform:translateX(4%)}}
+@keyframes eat{50%{transform:scale(1.05,.95) rotate(-3deg)}}
+.lid{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);animation:blink 4s infinite}
+#cat.sad .lid{animation:none;transform:scaleY(.5)}
+@keyframes blink{0%,93%,100%{transform:scaleY(0)}96%{transform:scaleY(1)}}
+#mouth{transform-origin:150px 158px;transform:scaleY(.18)}
+#cat.talk #mouth{animation:talk .2s infinite alternate}
+#cat.sad #mouth{transform:scaleY(.12)}
+@keyframes talk{from{transform:scaleY(.2)}to{transform:scaleY(1.05)}}
+#tail{transform-origin:200px 290px;animation:tail 1.6s ease-in-out infinite alternate}
+@keyframes tail{from{transform:rotate(-8deg)}to{transform:rotate(12deg)}}
+.arm{transform-origin:150px 200px}
+#cat.talk #aL,#cat.dance #aL{animation:wL .3s infinite alternate}
+#cat.talk #aR,#cat.dance #aR{animation:wR .35s infinite alternate}
+@keyframes wL{to{transform:rotate(-35deg)}}@keyframes wR{to{transform:rotate(35deg)}}
+#ears{transition:transform .25s}#cat.listen #ears{transform:translateY(-8px)}
+#cat.listen{filter:drop-shadow(0 0 22px #ff5252)}
+.acc{display:none}
+#bubble{position:absolute;left:50%;top:3%;transform:translateX(-50%);max-width:70%;background:#fff;color:#333;font-weight:800;font-size:clamp(14px,3vh,26px);padding:10px 18px;border-radius:26px;box-shadow:0 5px 0 #0003;z-index:6;text-align:center;opacity:0;transition:opacity .3s;pointer-events:none}
+#bubble.on{opacity:1}
+#bubble::after{content:"";position:absolute;left:50%;bottom:-12px;border:12px solid transparent;border-top-color:#fff;border-bottom:0;margin-left:-12px}
+#gift{position:absolute;left:50%;top:38%;font-size:clamp(70px,16vh,150px);z-index:15;transform:translate(-50%,-50%) scale(0);pointer-events:none}
+#gift.show{animation:pop 1.8s ease-out}
+@keyframes pop{0%{transform:translate(-50%,-50%) scale(0) rotate(-30deg)}25%{transform:translate(-50%,-50%) scale(1.4) rotate(10deg)}70%{transform:translate(-50%,-70%) scale(1.1)}100%{transform:translate(-50%,-120%) scale(0)}}
+.conf{position:absolute;top:-40px;font-size:28px;z-index:12;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+#panel{display:none;background:#fff;padding:10px 12px 12px;border-radius:26px 26px 0 0;box-shadow:0 -4px 14px #0004;z-index:6;text-align:center}
+#panel.on{display:block}
+#qn{display:inline-block;background:#7c4dff;color:#fff;border-radius:14px;padding:2px 12px;font-weight:800}
+#qt{font-size:clamp(17px,3.4vw,30px);font-weight:800;margin:6px 0 8px;color:#311b92}
+.opt{font-family:inherit;font-size:clamp(17px,3vw,28px);font-weight:800;padding:12px 22px;margin:4px;border:0;border-radius:30px;color:#fff;background:linear-gradient(#ffb300,#fb8c00);box-shadow:0 6px 0 #b35f00;cursor:pointer}
+.opt:active{transform:translateY(4px);box-shadow:0 2px 0 #b35f00}
+#hint{font-size:13px;color:#666;margin-top:4px}
+#bar{display:flex;justify-content:space-around;align-items:flex-end;padding:8px 4px 10px;background:linear-gradient(#5e35d1,#42229b);z-index:7}
+.btn{font-family:inherit;border:0;border-radius:26px;width:clamp(62px,17vw,110px);padding:8px 2px;font-size:clamp(24px,5vh,40px);font-weight:800;color:#fff;background:linear-gradient(#4fc3f7,#0288d1);box-shadow:0 6px 0 #01579b,0 10px 14px #0005;cursor:pointer;line-height:1.1}
+.btn small{display:block;font-size:clamp(10px,1.6vh,14px)}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #01579b}
+#bFeed{background:linear-gradient(#ffb74d,#f57c00);box-shadow:0 6px 0 #a64f00,0 10px 14px #0005}
+#bPlay{background:linear-gradient(#81c784,#2e7d32);box-shadow:0 6px 0 #1b5e20,0 10px 14px #0005}
+#bTask{background:linear-gradient(#ba68c8,#7b1fa2);box-shadow:0 6px 0 #4a148c,0 10px 14px #0005}
+#mic{width:clamp(84px,14vh,116px);height:clamp(84px,14vh,116px);border-radius:50%;border:5px solid #fff;background:radial-gradient(circle at 35% 30%,#ff8a80,#e53935 60%,#b71c1c);color:#fff;font-size:clamp(36px,7vh,54px);box-shadow:0 8px 0 #7f0000,0 12px 18px #0007;cursor:pointer;margin-top:-26px}
+#mic:active{transform:translateY(5px)}
+#mic.rec{animation:ring 1s infinite}
+@keyframes ring{0%{box-shadow:0 8px 0 #7f0000,0 0 0 0 #ff5252}100%{box-shadow:0 8px 0 #7f0000,0 0 0 28px #ff525200}}
+.ov{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:20px}
+#start{background:radial-gradient(circle at 50% 35%,#9575ff,#311b92)}
+h1{font-size:clamp(30px,8vw,72px);margin:0 0 6px;text-shadow:0 5px 0 #0005}
+#start p{font-size:clamp(15px,3vw,24px);max-width:560px;margin:6px 0 22px;font-weight:700}
+.big{font-family:inherit;font-size:clamp(22px,5vw,38px);font-weight:900;padding:16px 44px;border:0;border-radius:50px;color:#fff;background:linear-gradient(#ffd54f,#ff8f00);box-shadow:0 8px 0 #a65b00,0 14px 24px #0006;cursor:pointer;pointer-events:auto}
+.big:active{transform:translateY(5px)}
+#end{display:none;justify-content:flex-start;padding-top:4vh;pointer-events:none;background:linear-gradient(#0000004d,#0000)}
+#end h1{color:#ffe14d}
+#end h2{margin:0 0 12px;font-size:clamp(22px,6vw,48px);text-shadow:0 4px 0 #0006}
+@media (prefers-reduced-motion:reduce){#cat{animation:none}}
+</style></head><body>
+<div id="app">
+<div id="hud">
+<span class="pill">❤️ <span id="hbar"><div id="hfill"></div></span> <span id="hm">😺</span></span>
+<span class="pill">🪙 <b id="sC">0</b></span><span class="pill">🐟 <b id="sF">3</b></span>
+<span class="pill">⭐ <b id="sS">0</b></span><span class="pill">XP <b id="sX">0</b> · Lv<b id="sL">1</b></span>
+<span class="pill">🎯 <b id="sQ">0</b>/15</span>
+<span class="pill"><span id="bMus" style="cursor:pointer;font-size:1.2em">🎵</span> <input id="vol" type="range" min="0" max="100" value="80" aria-label="Ovoz balandligi"></span>
+</div>
+<div id="room">
+<div class="obj" id="win">🌞</div><div class="obj" id="lamp">💡</div>
+<div class="obj" id="bowl">🥣</div><div class="obj" id="ball">⚽</div>
+<div id="shelf"></div><div id="dark"></div>
+<div id="bubble"></div><div id="gift"></div>
+<div id="catwrap">
+<svg id="cat" viewBox="0 0 300 360" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<radialGradient id="fur" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#c9d4e8"/><stop offset=".6" stop-color="#8d9bb8"/><stop offset="1" stop-color="#5f6d8c"/></radialGradient>
+<radialGradient id="face" cx="45%" cy="35%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dfe6f2"/></radialGradient>
+<radialGradient id="eye" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e8f1d0"/></radialGradient>
+</defs>
+<ellipse cx="150" cy="352" rx="95" ry="8" fill="#0003"/>
+<g id="tail"><path d="M205 300 C265 295 285 240 262 190 C255 175 275 170 282 190 C305 245 270 330 205 330Z" fill="url(#fur)"/></g>
+<ellipse cx="112" cy="326" rx="30" ry="18" fill="url(#fur)"/><ellipse cx="188" cy="326" rx="30" ry="18" fill="url(#fur)"/>
+<ellipse cx="150" cy="255" rx="72" ry="80" fill="url(#fur)"/><ellipse cx="150" cy="268" rx="46" ry="62" fill="url(#face)"/>
+<g class="arm" id="aL"><ellipse cx="88" cy="250" rx="19" ry="48" transform="rotate(15 88 250)" fill="url(#fur)"/><circle cx="76" cy="292" r="17" fill="url(#face)"/></g>
+<g class="arm" id="aR"><ellipse cx="212" cy="250" rx="19" ry="48" transform="rotate(-15 212 250)" fill="url(#fur)"/><circle cx="224" cy="292" r="17" fill="url(#face)"/></g>
+<g class="acc" id="a-bow"><polygon points="150,208 118,190 118,226" fill="#e91e63"/><polygon points="150,208 182,190 182,226" fill="#e91e63"/><circle cx="150" cy="208" r="9" fill="#ad1457"/></g>
+<g id="head">
+<g id="ears"><polygon points="85,100 66,18 138,62" fill="url(#fur)"/><polygon points="94,88 80,38 122,66" fill="#ffa6c1"/><polygon points="215,100 234,18 162,62" fill="url(#fur)"/><polygon points="206,88 220,38 178,66" fill="#ffa6c1"/></g>
+<circle cx="150" cy="130" r="76" fill="url(#fur)"/>
+<ellipse cx="150" cy="158" rx="48" ry="36" fill="url(#face)"/>
+<ellipse cx="120" cy="112" rx="21" ry="25" fill="url(#eye)" stroke="#5f6d8c" stroke-width="2"/><ellipse cx="180" cy="112" rx="21" ry="25" fill="url(#eye)" stroke="#5f6d8c" stroke-width="2"/>
+<circle cx="123" cy="116" r="10" fill="#1b5e20"/><circle cx="177" cy="116" r="10" fill="#1b5e20"/><circle cx="123" cy="116" r="5.5" fill="#111"/><circle cx="177" cy="116" r="5.5" fill="#111"/><circle cx="127" cy="111" r="3" fill="#fff"/><circle cx="181" cy="111" r="3" fill="#fff"/>
+<ellipse class="lid" cx="120" cy="87" rx="22" ry="26" fill="url(#fur)"/><ellipse class="lid" cx="180" cy="87" rx="22" ry="26" fill="url(#fur)"/>
+<ellipse cx="150" cy="143" rx="11" ry="8" fill="#ff7aa2"/>
+<g id="mouth"><ellipse cx="150" cy="172" rx="19" ry="15" fill="#7a1f2b"/><ellipse cx="150" cy="182" rx="11" ry="6" fill="#ff7a8a"/></g>
+<path d="M150 150 V158" stroke="#7a1f2b" stroke-width="3"/>
+<g stroke="#556" stroke-width="2" stroke-linecap="round"><path d="M104 158 L62 148M104 166 L60 170M196 158 L238 148M196 166 L240 170"/></g>
+<circle cx="95" cy="150" r="9" fill="#ff9db8" opacity=".55"/><circle cx="205" cy="150" r="9" fill="#ff9db8" opacity=".55"/>
+<g class="acc" id="a-glasses"><rect x="94" y="90" width="52" height="42" rx="14" fill="#111" opacity=".88"/><rect x="154" y="90" width="52" height="42" rx="14" fill="#111" opacity=".88"/><rect x="144" y="106" width="12" height="6" fill="#111"/></g>
+<g class="acc" id="a-hat"><ellipse cx="150" cy="62" rx="58" ry="11" fill="#222"/><rect x="116" y="8" width="68" height="55" rx="7" fill="#2b2b2b"/><rect x="116" y="42" width="68" height="12" fill="#c62828"/></g>
+<g class="acc" id="a-crown"><polygon points="103,66 108,16 130,44 150,8 170,44 192,16 197,66" fill="#ffca28" stroke="#c68400" stroke-width="3"/><circle cx="150" cy="30" r="5" fill="#e53935"/></g>
+</g></svg>
+</div></div>
+<div id="panel"><span id="qn">1/15</span><div id="qt"></div><div id="opts"></div><div id="hint">🎤 Javobni mikrofon orqali ayt yoki tugmani bos · 🔊 savolni qayta o‘qish uchun bu yerni bos</div></div>
+<div id="bar">
+<button class="btn" id="bFeed">🐟<small>Ovqat</small></button>
+<button class="btn" id="bPlay">⚽<small>O‘yna</small></button>
+<button id="mic" aria-label="Mikrofon">🎤</button>
+<button class="btn" id="bTask">📖<small>Topshiriq</small></button>
+<button class="btn" id="bRe">🔄<small>Qayta</small></button>
+</div>
+<div class="ov" id="end"><h1>🐾 TOM'S LANGUAGE MASTER!</h1><h2 id="endS">15/15 — AMAZING!</h2><button class="big" id="bAgain">🔄 Yana o‘ynash</button></div>
+<div class="ov" id="start"><h1>🐱 TOM</h1><h1 style="font-size:clamp(20px,5vw,40px)">Ona tili ustasi</h1><p>Tom seni tinglaydi va gapingni qaytaradi! 15 ta Ona tili topshirig‘ini bajar, sovg‘alar yig‘ib Tomni xursand qil. Mikrofonga ruxsat bering.</p><button class="big" id="go">▶ BOSHLASH</button></div>
+</div>
+<script>
+const $=id=>document.getElementById(id),cat=$("cat");
+let Q=[
+["“Kitob” so‘zida nechta bo‘g‘in bor?",["1","2","3"],1],
+["“Katta” so‘zining antonimi (qarama-qarshi ma’nosi) qaysi?",["kichik","baland","yaxshi"],0],
+["Qaysi so‘z unli harf bilan boshlanadi?",["Qalam","Olma","Daftar"],1],
+["“Bola” so‘zining ko‘plik shakli qaysi?",["bolaga","bolani","bolalar"],2],
+["“Sen qayerga borasan” gapi oxiriga qaysi belgi qo‘yiladi?",["nuqta","so‘roq belgisi","undov belgisi"],1],
+["Qaysi so‘z ot so‘z turkumiga kiradi?",["yugurmoq","stol","chiroyli"],1],
+["Qaysi so‘z sifat?",["qizil","yozmoq","maktab"],0],
+["Qaysi so‘z fe’l?",["daraxt","baland","o‘qimoq"],2],
+["“Chiroyli” so‘zining sinonimi (ma’nodoshi) qaysi?",["yomon","go‘zal","kichik"],1],
+["Qaysi ism to‘g‘ri yozilgan?",["aziza","Aziza","aZiza"],1],
+["“Maktab” so‘zida nechta unli harf bor?",["1","2","3"],1],
+["“Oq” so‘zining antonimi qaysi?",["qora","sariq","yashil"],0],
+["“Men kitob o‘qiyman” gapida ega qaysi?",["kitob","o‘qiyman","men"],2],
+["“Daraxt” so‘zi qaysi so‘roqqa javob bo‘ladi?",["nima?","nima qildi?","qanday?"],0],
+["Qaysi so‘z to‘g‘ri yozilgan?",["oqituvchi","o‘qituvchi","o‘kituvchi"],1]];
+const G=["⚽","🎩","🧸","🕶️","🪀","🎀","🚗","👑","🎈","🪁","🥁","🎸","🧩","🏀","🏆"],W={"🎩":"a-hat","🕶️":"a-glasses","🎀":"a-bow","👑":"a-crown"};
+const ALT={"1":["bir"],"2":["ikki","iki"],"3":["uch"]};
+let ctx,master,musicG,vol=.8,musicOn=true,h=70,coins=0,fish=3,xp=0,stars=0,qi=0,score=0,tried=false,inTask=false,locked=false,started=false,rec=null,bt,sp=0;
+/* ---------- AUDIO ---------- */
+function initAudio(){if(ctx)return;ctx=new(window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=vol;master.connect(ctx.destination);musicG=ctx.createGain();musicG.gain.value=.3;musicG.connect(master);
+const mel=[523,0,659,0,784,659,523,0,587,0,698,0,784,698,587,0],bass=[131,131,196,196];let st=0;
+setInterval(()=>{if(!musicOn||!ctx)return;const n=mel[st%16];if(n)tone(n,.22,"triangle",.18,0,0,musicG);if(st%4==0)tone(bass[(st>>2)%4],.5,"sine",.25,0,0,musicG);st++},240)}
+function tone(f,d,type="sine",v=.3,t0=0,f2=0,dest){if(!ctx)return;const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+t0;o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(dest||master);o.start(t);o.stop(t+d+.03)}
+const sfx={
+right:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.2,"triangle",.3,i*.09)),
+wrong:()=>{tone(320,.55,"sawtooth",.22,0,90);tone(260,.5,"square",.12,.12,70)},
+jump:()=>tone(280,.28,"square",.18,0,760),
+meow:()=>{tone(520,.25,"sawtooth",.16,0,980);tone(980,.4,"sawtooth",.16,.24,420)},
+munch:()=>[0,.13,.26].forEach(t=>tone(190,.09,"square",.25,t,90)),
+laugh:()=>[0,.15,.3,.45].forEach((t,i)=>tone(i%2?520:660,.12,"square",.14,t,i%2?430:580)),
+gift:()=>[784,988,1175,1568,1976].forEach((f,i)=>tone(f,.28,"sine",.3,i*.08))};
+$("vol").oninput=e=>{vol=e.target.value/100;if(master)master.gain.value=vol};
+$("bMus").onclick=()=>{musicOn=!musicOn;$("bMus").textContent=musicOn?"🎵":"🔇"};
+/* ---------- TOM SPEAKS ---------- */
+function bubble(t,ms=4000){const b=$("bubble");b.textContent=t;b.classList.add("on");clearTimeout(bt);if(ms<9000)bt=setTimeout(()=>b.classList.remove("on"),ms)}
+function mouth(on){cat.classList.toggle("talk",on)}
+function voice(){const v=speechSynthesis.getVoices();return v.find(x=>/^uz/i.test(x.lang))||v.find(x=>/^tr/i.test(x.lang))||null}
+function say(text,cb,pitch=1.9){bubble(text,Math.max(3500,text.length*90));let done=false;const fin=()=>{if(done)return;done=true;mouth(false);cb&&cb()};
+if(!("speechSynthesis"in window)){mouth(true);setTimeout(fin,text.length*70);return}
+speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text),v=voice();u.lang="uz-UZ";if(v){u.voice=v;u.lang=v.lang}u.pitch=pitch;u.rate=1.05;u.volume=vol;
+u.onstart=()=>mouth(true);u.onend=u.onerror=fin;speechSynthesis.speak(u);mouth(true);setTimeout(fin,text.length*130+2500)}
+function act(c,ms=900){cat.classList.remove("jump","dance","shake","eat");void cat.getBoundingClientRect();cat.classList.add(c);if(ms)setTimeout(()=>cat.classList.remove(c),ms)}
+/* ---------- STATE ---------- */
+function ui(){h=Math.max(0,Math.min(100,h));$("hfill").style.width=h+"%";$("hfill").style.background=`hsl(${h*1.2},80%,50%)`;$("hm").textContent=h>75?"😻":h>50?"😺":h>30?"😐":"😿";
+$("sC").textContent=coins;$("sF").textContent=fish;$("sS").textContent=stars;$("sX").textContent=xp;$("sL").textContent=1+Math.floor(xp/100);$("sQ").textContent=score;cat.classList.toggle("sad",h<30)}
+function feed(){if(!started)return;if(fish<1){say("Baliq tugadi! Topshiriq bajarsang, baliq olasan!");return}fish--;h+=15;act("eat",1100);sfx.munch();setTimeout(()=>say("Mazza! Nam-nam-nam!"),900);ui()}
+function play(){if(!started)return;h+=8;act("jump");sfx.jump();setTimeout(sfx.laugh,500);const b=$("ball");b.style.transform="translateY(-90px) rotate(360deg)";setTimeout(()=>b.style.transform="",450);bubble("Hi-hi-hi! Ur-ra!",2000);ui()}
+$("bFeed").onclick=feed;$("bowl").onclick=feed;$("bPlay").onclick=play;$("ball").onclick=play;
+$("win").onclick=()=>{const r=$("room"),n=r.classList.toggle("night");$("win").textContent=n?"🌙":"🌞";say(n?"Kech bo‘ldi. Yulduzlar chiqdi!":"Tong otdi! Quyosh chiqdi!")};
+$("lamp").onclick=()=>{const r=$("room"),o=r.classList.toggle("off");say(o?"Voy, qorong‘i!":"Yorug‘lik! Rahmat!")};
+const chat=["Miyov!","Hi-hi-hi! Qitiqlama!","Salom, do‘stim!","Men Tomman!","Menga baliq ber!"];
+cat.onclick=()=>{if(!started)return;sfx.meow();act("jump",700);h+=2;ui();say(chat[sp++%chat.length])};
+setInterval(()=>{if(!started)return;h-=1.5;ui();if(h<30&&!inTask&&Math.random()<.4)say("Men xafaman... ovqat yoki o‘yin kerak!")},6000);
+/* ---------- MICROPHONE ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const norm=s=>s.toLowerCase().replace(/[‘’ʻʼ'`´]/g,"").replace(/[?!.,"“”:;]/g,"").trim();
+function findOpt(s){const n=" "+norm(s)+" ",o=Q[qi][1];let best=-1,bl=0;o.forEach((t,i)=>[norm(t),...(ALT[t]||[])].forEach(c=>{if(c&&n.includes(" "+c+" ")&&c.length>bl){best=i;bl=c.length}}));return best}
+function mic(){if(!started)return;initAudio();if(rec){rec.stop();return}
+if(!SR){say("Bu brauzerda mikrofon ishlamaydi. Chrome yoki Edge ishlating!");return}
+speechSynthesis.cancel();mouth(false);const r=rec=new SR();r.lang="uz-UZ";r.interimResults=false;r.maxAlternatives=3;let got=false;
+r.onstart=()=>{$("mic").classList.add("rec");cat.classList.add("listen");bubble("🎤 Tinglayapman...",9999)};
+r.onresult=e=>{got=true;heard([...e.results[0]].map(a=>a.transcript))};
+r.onerror=e=>{got=true;say(e.error=="not-allowed"||e.error=="service-not-allowed"?"Mikrofonga ruxsat bering!":"Eshitmadim, yana ayt!")};
+r.onend=()=>{rec=null;$("mic").classList.remove("rec");cat.classList.remove("listen");if(!got)say("Hech narsa eshitmadim. Yana ayt!")};
+try{r.start()}catch(_){rec=null}}
+function heard(a){const t=a[0];
+if(inTask&&!locked){let i=-1;for(const x of a){i=findOpt(x);if(i>=0)break}
+if(i>=0)say("Sen aytding: "+Q[qi][1][i],()=>pick(i));else say("Men eshitdim: "+t+". Variantni aniq ayt!")}
+else say(t,()=>{h+=5;sfx.laugh();act("jump",700);ui()})}
+$("mic").onclick=mic;
+/* ---------- TASKS ---------- */
+function showQ(){const q=Q[qi];tried=false;locked=false;$("qn").textContent=`${qi+1}/${Q.length}`;$("qt").textContent=q[0];const o=$("opts");o.innerHTML="";
+q[1].forEach((t,i)=>{const b=document.createElement("button");b.className="opt";b.textContent=t;b.onclick=()=>pick(i);o.appendChild(b)});readQ()}
+function readQ(){say(Q[qi][0]+" "+Q[qi][1].join(", "))}
+$("qt").onclick=$("hint").onclick=()=>inTask&&readQ();
+function openTask(){if(!started)return;if(qi>=Q.length)return;inTask=true;$("panel").classList.add("on");showQ()}
+$("bTask").onclick=()=>{if(inTask){inTask=false;$("panel").classList.remove("on");say("Yaxshi, dam olamiz!")}else openTask()};
+const praise=["Barakalla!","Ofarin!","Zo‘r! To‘g‘ri!","Dahosan!","Ajoyib javob!"];
+function pick(i){if(!inTask||locked)return;
+if(i==Q[qi][2]){locked=true;if(!tried)score++;coins+=10;fish++;xp+=20;stars++;h+=10;ui();sfx.right();act("jump");
+const g=G[qi%G.length];setTimeout(()=>giveGift(g),500);qi++;
+say(praise[qi%5]+" Oltin tanga, baliq va yulduz sening!",()=>setTimeout(()=>{if(qi>=Q.length)finish();else showQ()},900))}
+else{tried=true;h-=3;ui();sfx.wrong();act("shake");say("Voy-voy! Noto‘g‘ri. Qayta urinib ko‘r!",null,1.5)}}
+function giveGift(g){const e=$("gift");e.textContent=g;e.classList.remove("show");void e.offsetWidth;e.classList.add("show");sfx.gift();
+$("shelf").insertAdjacentText("beforeend",g+" ");if(W[g])$(W[g]).style.display="block"}
+function confetti(){const r=$("room"),E=["🎉","⭐","🐟","🪙","✨"];for(let i=0;i<45;i++){const s=document.createElement("span");s.className="conf";s.textContent=E[i%5];s.style.left=Math.random()*95+"%";s.style.animationDuration=2+Math.random()*3+"s";s.style.animationDelay=Math.random()*1.5+"s";r.appendChild(s);setTimeout(()=>s.remove(),6500)}}
+function finish(){inTask=false;$("panel").classList.remove("on");$("endS").textContent=`${score}/${Q.length} — AMAZING!`;$("end").style.display="flex";act("dance",0);sfx.right();setTimeout(sfx.gift,600);confetti();setTimeout(confetti,2500);
+say("Ura! Sen Ona tili ustasisan! Men raqsga tushaman!")}
+/* ---------- START / RESTART ---------- */
+function reset(){qi=0;score=0;h=70;coins=0;fish=3;xp=0;stars=0;inTask=false;locked=false;$("panel").classList.remove("on");$("end").style.display="none";cat.classList.remove("dance");
+$("shelf").textContent="";document.querySelectorAll(".acc").forEach(a=>a.style.display="none");const sq=$("sQ").parentElement;if(sq)sq.innerHTML=`🎯 <b id="sQ">${score}</b>/${Q.length}`;ui()}
+function applyAdapt(d){
+ if(!d||!Array.isArray(d.questions)||!d.questions.length)return;
+ Q=d.questions.slice();
+ if(d.topicLabel){const sp=document.querySelector("#start p");if(sp)sp.innerHTML="<b>Mavzu: "+d.topicLabel+"</b><br>Tom seni tinglaydi! "+Q.length+" ta topshiriqni bajar va sovg‘alar yig‘!";}
+ reset();
+}
+try{const _aid=new URLSearchParams(location.search).get("adaptId");if(_aid){const _raw=localStorage.getItem("metod_bank_game_adapt_"+_aid);if(_raw)applyAdapt(JSON.parse(_raw))}}catch(e){}
+addEventListener("message",function(ev){if(ev.origin===location.origin&&ev.data&&ev.data.type==="METOD_BANK_ADAPT")applyAdapt(ev.data.payload)});
+$("go").onclick=()=>{initAudio();started=true;$("start").style.display="none";ui();if("speechSynthesis"in window)speechSynthesis.getVoices();act("jump");setTimeout(()=>say("Salom! Men Tomman! Birga Ona tilini o‘rganamiz! Topshiriq tugmasini bos, yoki mikrofonga gapir, men takrorlayman!"),300)};
+$("bRe").onclick=$("bAgain").onclick=()=>{reset();sfx.meow();say("Qaytadan boshladik! Tayyormisan?")};
+ui();
+</script></body></html>

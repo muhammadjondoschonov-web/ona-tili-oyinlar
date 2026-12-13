@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8"><title>BEAUTY STUDIO — So‘zlar Makeoveri</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--skin:#f3cfb0;--hair:#3b2417;--rg:#b76e79;--pk:#e0529a}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#4a2c3d;background:linear-gradient(160deg,#ffe3ef,#f1e4ff 60%,#ffeef2) fixed}
+h1,h2,.q{font-family:Georgia,"Times New Roman",serif}
+#app{max-width:980px;margin:0 auto;padding:8px}
+.top{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.logo{font-family:Georgia,serif;font-weight:700;color:var(--rg);font-size:16px}
+.pill{background:#fff;border:1.5px solid #e8b7c3;border-radius:99px;padding:3px 12px;font-weight:700;font-size:14px}
+.bar{height:10px;background:#fff;border-radius:9px;border:1.5px solid #e8b7c3;margin:6px 0;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffb3d1,var(--pk),#d4a0a8);transition:width .6s}
+.tools{display:flex;justify-content:center;gap:8px;margin-bottom:6px}
+.tl{width:38px;height:38px;border-radius:50%;background:#fff;border:2px dashed #e0bcc6;display:grid;place-items:center;font-size:19px;filter:grayscale(1);opacity:.6;transition:.4s}
+.tl.u{filter:none;opacity:1;border:2px solid var(--rg);background:#fff0f6}.tl.c{filter:none;opacity:1;border:2px solid var(--pk);animation:pu 1.2s infinite}
+@keyframes pu{50%{transform:scale(1.15)}}
+#game{display:grid;gap:8px;grid-template-columns:1fr}
+@media(min-width:800px){#game{grid-template-columns:340px 1fr;align-items:start}}
+#studio{background:radial-gradient(circle at 50% 30%,#fff 0,#ffe9f3 55%,#f4dcff 100%);border:2.5px solid #e2aab8;border-radius:22px;padding:8px 8px 4px;box-shadow:0 8px 24px rgba(183,110,121,.25)}
+#stagebox{position:relative;height:min(38vh,430px);aspect-ratio:4/5;margin:0 auto}
+.avw{position:relative;width:100%;height:100%}.avw svg{width:100%;height:100%;overflow:visible}
+.avw svg *{transition:opacity 1.8s,filter 1.8s,fill 1.8s}
+.face{filter:saturate(.85) brightness(.93)}.a1 .face{filter:brightness(.98)}.a2 .face{filter:none}
+.fnd,.cnt,.chk,.lid,.crown{opacity:0}.lip{fill:var(--lip,#d9908f)}
+.a1 .spots{opacity:0}.a2 .fnd{opacity:.3}.a3 .cnt{opacity:.28}.a3 .chk{opacity:.55}.a4 .lid{opacity:.8}.a6 .crown{opacity:1}
+#tool{position:absolute;font-size:38px;display:none;transform:translate(-50%,-50%);pointer-events:none;z-index:3;filter:drop-shadow(0 3px 3px rgba(0,0,0,.25))}
+.fx{position:absolute;pointer-events:none;font-size:22px;z-index:4;animation:fl 1.7s ease-out forwards}
+@keyframes fl{from{opacity:1;transform:translate(0,0) scale(.6)}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.3)}}
+.shelf{text-align:center;font-size:20px;letter-spacing:6px;padding:2px 0}
+#panel{background:rgba(255,255,255,.88);border:2.5px solid #e2aab8;border-radius:22px;padding:12px;min-height:240px}
+.tag{display:inline-block;background:linear-gradient(90deg,#ff8fb8,#c79bff);color:#fff;border-radius:99px;padding:2px 12px;font-size:12px;font-weight:700}
+.q{font-size:clamp(17px,3.8vw,22px);font-weight:700;margin:8px 0;line-height:1.35}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt,.chip,.go{font:inherit;font-weight:700;border-radius:14px;border:2px solid #e8b7c3;background:#fff;color:#4a2c3d;padding:10px 8px;cursor:pointer;font-size:clamp(14px,3.4vw,17px);transition:.15s}
+.opt:hover:not(:disabled),.chip:hover{transform:translateY(-2px);border-color:var(--pk)}
+.opt.good{background:#d3f9e0;border-color:#4cc38a}.opt.badc{background:#ffe0e6;border-color:#ff7b9c}
+.go{background:linear-gradient(#ff8fb8,var(--pk));color:#fff;border:0;margin-top:8px;padding:11px 24px;border-radius:99px;box-shadow:0 4px 0 #a93a73}
+.go:disabled{opacity:.5}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip.on{background:#ffd6e7;border-color:var(--pk)}.chip.placed{background:#fff0f6;cursor:default;margin:3px}
+.drag{position:fixed;z-index:60;transform:translate(-50%,-50%);pointer-events:none;background:#ffd6e7;box-shadow:0 6px 14px rgba(0,0,0,.25)}
+.shk{animation:sk .4s}@keyframes sk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.bks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bk{min-height:96px;border:2.5px dashed var(--rg);border-radius:16px;background:#fff7fa;padding:6px;text-align:center}.bk h4{margin:2px 0 4px;color:var(--rg);font-size:14px}
+.slot{background:#fff;border:2px dashed var(--rg);border-radius:14px;padding:10px;font-size:22px;font-weight:700;text-align:center;margin:6px 0}.slot.big{letter-spacing:3px;min-height:52px}
+.sl{color:var(--pk)}
+input{font:inherit;width:100%;padding:11px;border-radius:12px;border:2px solid #e8b7c3}
+.fb{margin-top:8px;font-weight:700;color:#a93a73;min-height:22px}
+.hintl{color:#8a6a78;display:block;margin-top:4px}
+.sw{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:12px 0}.sw button{width:54px;height:54px;border-radius:50%;border:3px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.3);cursor:pointer}
+#toast{position:fixed;top:12px;left:50%;transform:translateX(-50%) scale(0);background:#fff;border:2px solid var(--pk);border-radius:99px;padding:8px 20px;font-weight:800;z-index:70;transition:.3s;color:var(--pk)}#toast.on{transform:translateX(-50%) scale(1)}
+.ov{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;overflow:auto;background:linear-gradient(160deg,#ffd9e8,#ead9ff 60%,#fff0f4)}
+.ov h1{font-size:clamp(28px,8vw,50px);margin:4px 0;color:var(--rg);text-shadow:0 2px 0 #fff}
+.ov p{max-width:460px}.hide{display:none!important}
+.big{font:inherit;font-weight:800;font-size:20px;padding:14px 32px;border:0;border-radius:99px;background:linear-gradient(#ff8fb8,var(--pk));color:#fff;box-shadow:0 5px 0 #a93a73;cursor:pointer;margin:6px;animation:pu 1.4s infinite}
+.sec{background:#fff;color:var(--rg);box-shadow:0 5px 0 #e2aab8;animation:none}
+.pv{height:min(34vh,300px);aspect-ratio:4/5}.picks{display:flex;gap:10px;margin:6px}.picks button{width:36px;height:36px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:pointer}
+.ba{display:flex;gap:12px;justify-content:center;align-items:flex-end}.ba .pv{height:min(30vh,260px)}
+.float{position:absolute;font-size:34px;animation:fl2 4s ease-in-out infinite alternate;opacity:.8}@keyframes fl2{to{transform:translateY(-16px) rotate(10deg)}}
+#trans{font-family:Georgia,serif;font-size:clamp(26px,7vw,44px);font-weight:700;color:var(--pk);animation:tr 1.4s}@keyframes tr{0%{transform:scale(.3);opacity:0}30%{transform:scale(1.1);opacity:1}80%{opacity:1}100%{transform:scale(1.4);opacity:0}}
+</style></head><body>
+<div id="app">
+ <div class="top"><div class="logo">💗 BEAUTY STUDIO</div><div><span class="pill" id="sc">0 ball</span> <span class="pill" id="st">⭐ 0</span></div></div>
+ <div class="bar"><i id="pr"></i></div><div class="tools" id="tools"></div>
+ <div id="game"><div id="studio"><div id="stagebox"></div><div class="shelf">🧴💄🪞🎀🧼🌷</div></div><div id="panel"></div></div>
+</div>
+<div id="toast"></div>
+<div class="ov" id="start">
+ <span class="float" style="left:8%;top:10%">💄</span><span class="float" style="right:8%;top:14%">🪞</span><span class="float" style="left:12%;bottom:12%">🎀</span><span class="float" style="right:10%;bottom:10%">🧴</span>
+ <small style="letter-spacing:3px;color:var(--rg)">6-SINF • ONA TILI • OT</small>
+ <h1>Beauty Studio’ga<br>xush kelibsiz!</h1>
+ <div class="pv" id="sp"></div><div class="picks" id="picks"></div>
+ <p>Mijozni makiyaj qilish uchun “Ot” mavzusidagi topshiriqlarni bajaring. Har bir to‘g‘ri javob yangi kosmetika vositasini ochadi!</p>
+ <button class="big" id="go">💖 MAKEOVERNI BOSHLASH</button>
+</div>
+<div class="ov hide" id="end"></div>
+<div class="ov hide" id="tv" style="background:rgba(255,235,245,.9)"><div id="trans"></div></div>
+<script>
+const $=s=>document.querySelector(s),mk=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const sh=a=>[...a].sort(()=>Math.random()-.5);
+let ac;const beep=(f,d=.15,t="sine")=>{try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(.08,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}};
+const chime=()=>[660,880,1100].forEach((f,i)=>setTimeout(()=>beep(f,.2),i*90));
+// ---- AVATAR ----
+const SVG=`<svg viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg"><path d="M28 140C18 40 78 8 100 8s82 32 72 132l6 100H22z" fill="var(--hair)"/><rect x="84" y="165" width="32" height="45" rx="10" fill="var(--skin)"/><path d="M20 250q6-45 80-52 74 7 80 52z" fill="#f48fb1"/><circle cx="46" cy="115" r="9" fill="var(--skin)"/><circle cx="154" cy="115" r="9" fill="var(--skin)"/><ellipse class="face" cx="100" cy="108" rx="54" ry="67" fill="var(--skin)"/><g class="spots" fill="#b9755c"><circle cx="78" cy="88" r="3"/><circle cx="124" cy="96" r="2.5"/><circle cx="96" cy="130" r="2.5"/><circle cx="68" cy="118" r="2"/></g><ellipse class="fnd" cx="100" cy="108" rx="52" ry="65" fill="#fff"/><ellipse class="cnt" cx="52" cy="125" rx="7" ry="20" fill="#a85d44"/><ellipse class="cnt" cx="148" cy="125" rx="7" ry="20" fill="#a85d44"/><ellipse class="chk" cx="70" cy="128" rx="17" ry="11" fill="#ff5f95"/><ellipse class="chk" cx="130" cy="128" rx="17" ry="11" fill="#ff5f95"/><ellipse class="lid" cx="76" cy="93" rx="14" ry="8" fill="var(--eye,#f4a8d0)"/><ellipse class="lid" cx="124" cy="93" rx="14" ry="8" fill="var(--eye,#f4a8d0)"/><ellipse cx="76" cy="100" rx="11" ry="7" fill="#fff"/><ellipse cx="124" cy="100" rx="11" ry="7" fill="#fff"/><circle cx="76" cy="100" r="5.5" fill="#5a3826"/><circle cx="124" cy="100" r="5.5" fill="#5a3826"/><circle cx="77.5" cy="98.5" r="1.8" fill="#fff"/><circle cx="125.5" cy="98.5" r="1.8" fill="#fff"/><path d="M63 98q13-12 26 0M111 98q13-12 26 0" stroke="#2b1b14" stroke-width="2" fill="none"/><path d="M62 82q14-8 28-2M110 80q14-6 28 2" stroke="#5a3826" stroke-width="3" stroke-linecap="round" fill="none" opacity=".7"/><path d="M100 108q-5 16 2 20" stroke="#b27c62" stroke-width="2" fill="none" stroke-linecap="round"/><path class="lip" d="M82 146q9-9 18-4 9-5 18 4-9 17-18 17t-18-17z"/><path d="M44 100C44 30 156 30 156 100 135 62 95 58 44 100z" fill="var(--hair)"/><g class="crown"><path d="M68 40l8-24 12 14 12-20 12 20 12-14 8 24z" fill="#f6c453" stroke="#d99a2b" stroke-width="2"/><circle cx="100" cy="24" r="3" fill="#ff5f95"/></g></svg>`;
+const AVS=[["#f3cfb0","#3b2417"],["#e5b08a","#1d1d22"],["#c68e64","#5b2a1a"],["#f8dcc8","#d29a45"]];let avI=0;
+const setAv=i=>{avI=i;document.documentElement.style.setProperty("--skin",AVS[i][0]);document.documentElement.style.setProperty("--hair",AVS[i][1]);$("#sp").replaceChildren(av())};
+const av=(c="",s="")=>{const d=mk("div","avw "+c,SVG);d.style.cssText=s;return d};
+AVS.forEach((a,i)=>{const b=mk("button");b.style.background=`linear-gradient(135deg,${a[0]} 50%,${a[1]} 50%)`;b.onclick=()=>setAv(i);$("#picks").append(b)});
+// ---- SAVOLLAR ----
+let ST=[
+{n:"SKINCARE",e:"🫧",tasks:[
+{t:"pick",q:"Ot nimani bildiradi?",o:["Kishi, narsa, joy nomini","Harakatni","Belgini","Sonni"],a:0,h:"Ot — kishi, narsa va joy nomini bildiradi."},
+{t:"pick",q:"Ot qaysi so‘roqlarga javob beradi?",o:["Kim? Nima? Qayer?","Qanday? Qaysi?","Nima qildi?","Nechta? Nechanchi?"],a:0,h:"Ot kim? nima? qayer? so‘roqlariga javob beradi."},
+{t:"sort",q:"Mijozning yuz toniklarini saralang: OT so‘zlarni savatga soling 🧺",b:["Ot","Ot emas"],w:[["kitob",0],["yugurmoq",1],["gul",0],["chiroyli",1],["daftar",0],["o‘qimoq",1]],h:"Yugurmoq — harakat, chiroyli — belgi, ular ot emas."}]},
+{n:"FOUNDATION",e:"🧴",tasks:[
+{t:"sort",q:"Tonal kremlarni ajrating: atoqli va turdosh otlar",b:["Atoqli ot","Turdosh ot"],w:[["Toshkent",0],["shahar",1],["Malika",0],["qiz",1],["Chirchiq",0],["daryo",1]],h:"Atoqli otlar yakka nomni bildiradi va bosh harf bilan yoziladi."},
+{t:"pick",q:"Shaxs otini toping:",o:["o‘qituvchi","stol","daraxt","bulut"],a:0,h:"Shaxs otlari kishini bildiradi."}]},
+{n:"BLUSH & CONTOUR",e:"🌸",tasks:[
+{t:"suf",q:"Ko‘plik qo‘shimchasini tanlang:",s:"kitob",o:["-lar","-ni","-im","-da"],a:0,h:"Ko‘plik qo‘shimchasi: -lar / -lar."},
+{t:"pick",q:"Qaysi so‘z ko‘plikdagi ot?",o:["gullar","qalam","daftar","maktab"],a:0,h:"-lar qo‘shimchasi ko‘plikni bildiradi."},
+{t:"build",q:"Harflarni terib “bola” so‘zining ko‘pligini yozing:",a:"bolalar",h:"bola + lar = bolalar."}]},
+{n:"EYESHADOW",e:"🎨",col:1,tasks:[
+{t:"sort",q:"Palitrani saralang: qo‘shma va juft otlar",b:["Qo‘shma ot","Juft ot"],w:[["ko‘zoynak",0],["ota-ona",1],["mehmonxona",0],["aka-uka",1]],h:"Qo‘shma ot — ikki so‘z qo‘shilib bitta yoziladi; juft ot — chiziqcha bilan."},
+{t:"pick",q:"Takroriy ot qaysi?",o:["qator-qator","ota-ona","gulqand","daftar"],a:0,h:"Takroriy ot — bir so‘zning takrori."},
+{t:"pick",q:"Sodda ot qaysi?",o:["qalam","kitobxon","ota-ona","qator-qator"],a:0,h:"Sodda ot — bitta o‘zakdan iborat."}]},
+{n:"LIPSTICK",e:"💄",col:2,tasks:[
+{t:"suf",q:"Egalik qo‘shimchasini tanlang (mening kitob...):",s:"kitob",o:["-im","-lar","-ni","-da"],a:0,h:"Mening kitobim — I shaxs egalik qo‘shimchasi."},
+{t:"suf",q:"Kelishik qo‘shimchasini tanlang (maktab... bordim):",s:"maktab",o:["-ga","-ni","-dan","-ning"],a:0,h:"Qayerga? — jo‘nalish kelishigi -ga."},
+{t:"pick",q:"“Malika keldi.” gapida “Malika” qaysi gap bo‘lagi?",o:["Ega","Kesim","Aniqlovchi","Hol"],a:0,h:"Kim keldi? — Malika. Bu ega."}]},
+{n:"FINAL LOOK",e:"👑",tasks:[
+{t:"multi",q:"Matndagi barcha otlarni bosing:",s:"Malika bog‘da chiroyli gul uzdi.",a:["Malika","bog‘da","gul"],h:"Ot: kim? nima? qayer? — Malika, bog‘da, gul. “Chiroyli” — belgi."},
+{t:"build",q:"Harflardan makiyaj vositalari nomini (ot) tuzing:",a:"kosmetika",h:"Kosmetika — ot."},
+{t:"pick",q:"Qaysi so‘z ot EMAS?",o:["chiroyli","oyna","lab","qalam"],a:0,h:"Chiroyli — belgi bildiradi, sifat."},
+{t:"free",q:"Ot ishtirokida gap tuzing (kamida 3 so‘z):",h:"Kamida 3 so‘zdan iborat gap yozing."}]}];
+let TOT=ST.reduce((a,s)=>a+s.tasks.length,0);let G;
+const cur=()=>ST[G.s].tasks[G.i];
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),1300)}
+function fx(n,box,em=["✨","💖","🎀","⭐","🌸"]){for(let i=0;i<n;i++){const s=mk("span","fx",em[i%em.length]);s.style.cssText=`left:${Math.random()*100}%;top:${30+Math.random()*60}%;--dx:${(Math.random()-.5)*180}px;--dy:${-80-Math.random()*200}px;animation-delay:${Math.random()*.5}s`;box.append(s);setTimeout(()=>s.remove(),2300)}}
+function hdr(){$("#sc").textContent=G.score+" ball";$("#st").textContent="⭐ "+G.stars;$("#pr").style.width=(G.done/TOT*100)+"%";
+ $("#tools").innerHTML=ST.map((x,i)=>`<span class="tl ${i<G.s?"u":i==G.s?"c":""}">${i<=G.s?x.e:"🔒"}</span>`).join("")}
+function newGame(){G={s:0,i:0,score:0,first:0,done:0,streak:0,stars:0,sm:0,mist:false};const sb=$("#stagebox");sb.innerHTML="";const m=av();m.id="main";const t=mk("div");t.id="tool";sb.append(m,t);showTask()}
+function showTask(){const t=cur(),p=$("#panel");G.mist=false;p.innerHTML="";const b=mk("div");
+ p.append(mk("span","tag",`${ST[G.s].e} ${G.s+1}-bosqich: ${ST[G.s].n} • ${G.i+1}/${ST[G.s].tasks.length}`),mk("div","q",t.q),b,mk("div","fb"));U[t.t](t,b);hdr()}
+function bad(m){G.mist=true;G.sm++;$(".fb").textContent="💡 "+m+" Yana urinib ko‘ring!";beep(200,.25,"sawtooth");const p=$("#panel");p.classList.add("shk");setTimeout(()=>p.classList.remove("shk"),400)}
+function done(){const f=!G.mist;G.score+=f?10:5;G.done++;if(f){G.first++;G.streak++}else G.streak=0;$(".fb").textContent="✅ To‘g‘ri! Ofarin!";chime();
+ if(f&&G.streak%3==0){G.score+=20;toast("🔥 3 ta ketma-ket! BONUS +20");fx(14,$("#stagebox"))}else toast(f?"+10 ✨":"+5");
+ hdr();setTimeout(()=>{G.i++;G.i>=ST[G.s].tasks.length?endStage():showTask()},1100)}
+const U={
+pick(t,b,cb){const w=mk("div","opts");sh(t.o).forEach(x=>{const e=mk("button","opt",x);e.onclick=()=>{cb&&cb(x);if(x===t.o[t.a]){e.classList.add("good");w.querySelectorAll("button").forEach(z=>z.disabled=true);done()}else{e.classList.add("badc");e.disabled=true;bad(t.h)}};w.append(e)});b.append(w)},
+suf(t,b){const s=mk("div","slot",`${t.s} <b>+</b> <span class="sl">＿＿</span>`);b.append(s);U.pick(t,b,x=>s.querySelector(".sl").textContent=x.replace("-",""))},
+multi(t,b){const w=mk("div","words"),sel=new Set();t.s.split(" ").forEach(x=>{const c=x.replace(/[.,!?]/g,""),e=mk("button","chip",c);e.onclick=()=>{sel.has(c)?sel.delete(c):sel.add(c);e.classList.toggle("on")};w.append(e)});
+ const g=mk("button","go","Tekshirish ✔");g.onclick=()=>{if(t.a.length===sel.size&&t.a.every(x=>sel.has(x))){g.disabled=true;done()}else bad(t.h)};b.append(w,g)},
+build(t,b){const L=[...t.a];let s;do{s=sh(L)}while(s.join("")===t.a);let out="";const o=mk("div","slot big"),w=mk("div","words");const draw=()=>o.textContent=out.toUpperCase()||"…";draw();
+ const rs=()=>{out="";draw();w.querySelectorAll("button").forEach(z=>z.disabled=false)};
+ s.forEach(ch=>{const e=mk("button","chip",ch.toUpperCase());e.onclick=()=>{out+=ch;e.disabled=true;draw();if(out.length===t.a.length){if(out===t.a)done();else{bad(t.h);rs()}}};w.append(e)});
+ const r=mk("button","go","↩ Qayta");r.onclick=rs;b.append(o,w,r)},
+free(t,b){const i=mk("input");i.placeholder="Gapingizni yozing…";const g=mk("button","go","Yuborish 💌");g.onclick=()=>{if(i.value.trim().split(/\s+/).filter(Boolean).length>=3){g.disabled=i.disabled=true;done();$(".fb").textContent="🌟 Ajoyib gap! Ot qatnashgan gap — makiyaj yakuniga tayyor!"}else bad(t.h)};b.append(i,g)},
+sort(t,b){const bx=mk("div","bks");t.b.forEach((n,i)=>{const e=mk("div","bk",`<h4>${n}</h4>`);e.dataset.i=i;bx.append(e)});const pool=mk("div","words");let left=t.w.length,sel=null;
+ const drop=(c,e)=>{if(t.w[c.dataset.k][1]==+e.dataset.i){c.className="chip placed";c.style.touchAction="";e.append(c);if(--left===0)done()}else{c.classList.add("shk");setTimeout(()=>c.classList.remove("shk"),400);bad(t.h)}};
+ sh(t.w.map((x,k)=>k)).forEach(k=>{const c=mk("button","chip",t.w[k][0]);c.dataset.k=k;c.style.touchAction="none";
+  c.onpointerdown=ev=>{if(c.classList.contains("placed"))return;let mv=false,cl;const sx=ev.clientX,sy=ev.clientY;
+   const m=e=>{if(!mv&&Math.hypot(e.clientX-sx,e.clientY-sy)>8){mv=true;cl=c.cloneNode(true);cl.classList.add("drag");document.body.append(cl);c.style.opacity=.3}if(mv){cl.style.left=e.clientX+"px";cl.style.top=e.clientY+"px"}};
+   const u=e=>{removeEventListener("pointermove",m);removeEventListener("pointerup",u);if(mv){cl.remove();c.style.opacity=1;const bk=document.elementFromPoint(e.clientX,e.clientY)?.closest(".bk");if(bk){sel=null;drop(c,bk)}}else{if(sel)sel.classList.remove("on");sel=sel===c?null:c;if(sel)c.classList.add("on")}};
+   addEventListener("pointermove",m);addEventListener("pointerup",u)};pool.append(c)});
+ bx.querySelectorAll(".bk").forEach(e=>e.onclick=()=>{if(sel){const c=sel;sel=null;c.classList.remove("on");drop(c,e)}});
+ b.append(bx,pool,mk("small","hintl","So‘zni sudrab qutiga tashlang (yoki so‘zni, so‘ng qutini bosing)"))}};
+// ---- MAKIYAJ ----
+const PATHS=[[[35,30],[65,30],[35,42],[65,42],[40,55],[60,55]],[[50,22],[30,40],[50,55],[70,40],[50,22]],[[30,52],[36,48],[30,56],[70,52],[64,48],[70,56]],[[34,36],[44,34],[34,38],[56,36],[66,34],[56,38]],[[40,60],[60,60],[50,64],[40,60]]];
+const EM=["🫧","🧽","🖌️","🖌️","💄"];
+const PAL=[null,null,null,["#ff8fb8","#b794f6","#6ec6ff","#ffd166","#7be0b5"],["#e0245e","#ff6f91","#c2185b","#ff7043","#8e24aa"]];
+function endStage(){const s=G.s;if(PAL[s]){const p=$("#panel");p.innerHTML="";p.append(mk("div","q",s==3?"🎨 Soya rangini tanlang!":"💄 Pomada rangini tanlang!"));const w=mk("div","sw");PAL[s].forEach(c=>{const b=mk("button");b.style.background=c;b.onclick=()=>apply(c);w.append(b)});p.append(w)}else apply()}
+function apply(c){const s=G.s,m=$("#main"),T=$("#tool");if(c)m.style.setProperty(s==3?"--eye":"--lip",c);
+ $("#panel").innerHTML='<div class="q" style="text-align:center">✨ Makiyaj qilinmoqda…</div>';
+ const fin=()=>{const st=G.sm==0?3:G.sm<=1?2:1;G.stars+=st;hdr();toast(`${ST[s].e} ${ST[s].n} tayyor! ${"⭐".repeat(st)}`);fx(12,$("#stagebox"));
+  setTimeout(()=>{if(s==5)return finale();trans(`${ST[s+1].e} ${s+2}-bosqich: ${ST[s+1].n}`,()=>{G.s++;G.i=0;G.sm=0;showTask()})},1300)};
+ m.classList.add("a"+(s+1));
+ if(s==5){fx(30,$("#stagebox"));setTimeout(fin,1800);return}
+ if(s==0)fx(14,$("#stagebox"),["🫧","💧"]);
+ T.textContent=EM[s];T.style.display="block";const a=T.animate(PATHS[s].map(p=>({left:p[0]+"%",top:p[1]+"%"})),{duration:2400,easing:"ease-in-out"});a.onfinish=()=>{T.style.display="none";fin()}}
+function trans(t,cb){const o=$("#tv");$("#trans").textContent=t;o.classList.remove("hide");const e=$("#trans");e.style.animation="none";e.offsetHeight;e.style.animation="";setTimeout(()=>{o.classList.add("hide");cb()},1400)}
+function finale(){fx(40,$("#stagebox"));beep(880,.4);chime();const o=$("#tv");$("#trans").textContent="👑 BEAUTY MASTER! 👑";o.classList.remove("hide");setTimeout(()=>{o.classList.add("hide");endScr()},2400)}
+function endScr(){const a=G.first/TOT,r=a>=.8?["👑","BEAUTY MASTER"]:a>=.55?["💄","MAKEUP EXPERT"]:["🎀","WORD QUEEN"],m=$("#main"),e=$("#end");
+ e.innerHTML=`<small style="letter-spacing:3px;color:var(--rg)">NATIJA</small><h1>${r[0]} ${r[1]}!</h1><div class="ba"><div><small>BEFORE</small><div class="pv" id="bf"></div></div><div><small>AFTER ✨</small><div class="pv" id="af"></div></div></div>
+ <p><b>${G.score}</b> ball • ⭐ <b>${G.stars}/18</b><br>Birinchi urinishda to‘g‘ri: <b>${G.first}/${TOT}</b> topshiriq</p><div><button class="big" id="ag">🔁 YANA O‘YNASH</button><button class="big sec" id="oa">💁‍♀️ BOSHQA AVATAR</button></div>`;
+ $("#bf").append(av());$("#af").append(av(m.className.replace("avw ",""),m.style.cssText));e.classList.remove("hide");fx(24,e);
+ $("#ag").onclick=()=>{e.classList.add("hide");newGame()};$("#oa").onclick=()=>{e.classList.add("hide");$("#start").classList.remove("hide")}}
+function applyAdapt(d){
+ if(!d||!Array.isArray(d.stages)||d.stages.length<1)return;
+ ST=d.stages.slice();
+ TOT=ST.reduce((a,s)=>a+s.tasks.length,0);
+ if(d.topicLabel){
+  const sm=$("#start small");if(sm)sm.textContent=d.topicLabel.toUpperCase();
+  const sp=$("#start p");if(sp)sp.textContent='Mijozni makiyaj qilish uchun “'+d.topicLabel+'” mavzusidagi topshiriqlarni bajaring. Har bir to‘g‘ri javob yangi kosmetika vositasini ochadi!';
+ }
+ $("#end").classList.add("hide");$("#start").classList.remove("hide");
+}
+try{const _aid=new URLSearchParams(location.search).get("adaptId");if(_aid){const _raw=localStorage.getItem("metod_bank_game_adapt_"+_aid);if(_raw)applyAdapt(JSON.parse(_raw))}}catch(e){}
+addEventListener("message",function(ev){if(ev.origin===location.origin&&ev.data&&ev.data.type==="METOD_BANK_ADAPT")applyAdapt(ev.data.payload)});
+$("#go").onclick=()=>{$("#start").classList.add("hide");beep(660,.2);newGame()};
+setAv(0);
+</script></body></html>

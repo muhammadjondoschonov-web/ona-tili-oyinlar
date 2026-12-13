@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Qushlar parvozi – Davomat o‘yini</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--panel:#fffdf5;--ink:#22402a;--muted:#5d7a62;--line:#cfe5c4;--accent:#ff8a3d;--accent2:#2fa84f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--panel:#1f2e22;--ink:#eaf6e4;--muted:#a8c4ad;--line:#3a5440}}
+:root[data-theme="dark"]{--panel:#1f2e22;--ink:#eaf6e4;--muted:#a8c4ad;--line:#3a5440}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;font-family:"Trebuchet MS","Comic Sans MS",system-ui,sans-serif;background:#7fd0f5;color:var(--ink);min-height:100%;overflow-x:hidden}
+.wrap{max-width:980px;margin:0 auto;padding:12px}
+h1{margin:6px 0 2px;text-align:center;font-size:clamp(1.5rem,5vw,2.6rem);color:#fff;text-shadow:0 3px 0 #2a8fc4,0 6px 10px rgba(0,0,0,.2);animation:pop 2.4s ease-in-out infinite}
+@keyframes pop{50%{transform:scale(1.04) rotate(-1deg)}}
+.sub{text-align:center;color:#fff;font-weight:bold;text-shadow:0 2px 0 #2a8fc4;margin:0 0 10px}
+.panel{background:var(--panel);border:3px solid var(--line);border-radius:22px;padding:14px;box-shadow:0 6px 0 rgba(0,0,0,.12)}
+textarea{width:100%;min-height:150px;border-radius:14px;border:2px solid var(--line);padding:10px;font:inherit;background:transparent;color:var(--ink)}
+button{font:inherit;cursor:pointer}
+.btn{border:0;border-radius:999px;padding:12px 22px;font-weight:bold;font-size:1rem;color:#fff;background:var(--accent);box-shadow:0 4px 0 #c25f1a;transition:transform .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #c25f1a}
+.btn.g{background:var(--accent2);box-shadow:0 4px 0 #1c7a37}
+.btn.b{background:#3b8fe0;box-shadow:0 4px 0 #2468aa}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:10px}
+.hint{color:var(--muted);font-size:.9rem;margin:6px 0}
+#game{display:none}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.counter{background:var(--panel);border:3px solid var(--line);border-radius:999px;padding:6px 16px;font-weight:bold}
+#stage{position:relative;border-radius:26px;overflow:hidden;border:4px solid #fff;box-shadow:0 8px 0 rgba(0,0,0,.15);
+background:linear-gradient(#58c0f0 0%,#a6e3ff 45%,#d9f5ff 62%)}
+.sun{position:absolute;right:6%;top:18px;width:70px;height:70px;border-radius:50%;background:radial-gradient(#fff6a8,#ffd23c);box-shadow:0 0 0 12px rgba(255,220,60,.3),0 0 40px #ffe27a;animation:spin 8s linear infinite}
+@keyframes spin{50%{transform:scale(1.08)}}
+.cloud{position:absolute;width:90px;height:28px;background:#fff;border-radius:30px;opacity:.95;animation:drift linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud::before{width:42px;height:42px;left:12px;top:-20px}.cloud::after{width:32px;height:32px;left:44px;top:-12px}
+@keyframes drift{from{transform:translateX(-140px)}to{transform:translateX(1200px)}}
+.canopy{position:absolute;left:0;right:0;bottom:0;background:
+radial-gradient(circle at 12% 30%,#38b24a 0 16%,transparent 17%),radial-gradient(circle at 38% 12%,#46c257 0 18%,transparent 19%),
+radial-gradient(circle at 66% 28%,#2fa145 0 18%,transparent 19%),radial-gradient(circle at 90% 14%,#46c257 0 17%,transparent 18%),
+linear-gradient(#3dae4f,#2c8f3f);}
+.ground{position:absolute;left:0;right:0;bottom:0;height:34px;background:#5cc24a;border-top:5px solid #7ede62;font-size:20px;white-space:nowrap;overflow:hidden;line-height:30px;letter-spacing:10px}
+.branch{position:absolute;height:9px;background:#8a5a2b;border-radius:6px;box-shadow:0 3px 0 #5e3b17}
+.bird{position:absolute;width:72px;margin:0;padding:0;border:0;background:none;text-align:center;transition:left 1.8s cubic-bezier(.3,.7,.3,1),top 1.8s cubic-bezier(.3,.7,.3,1);cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:2}
+.bird svg{width:56px;height:56px;display:block;margin:0 auto;overflow:visible}
+.bird .tag{display:block;margin-top:-4px;background:#fff;color:#22402a;border-radius:10px;font-size:.72rem;font-weight:bold;padding:1px 4px;border:2px solid #fff;box-shadow:0 2px 0 rgba(0,0,0,.2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bird.idle svg{animation:hop 3s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes hop{0%,85%,100%{transform:translateY(0)}92%{transform:translateY(-6px)}}
+.bird .wing{transform-origin:28px 34px}
+.bird.fly .wing{animation:flap .16s ease-in-out infinite alternate}
+.bird.sky .wing{animation:flap .45s ease-in-out infinite alternate}
+@keyframes flap{from{transform:rotate(-8deg) scaleY(1)}to{transform:rotate(-65deg) scaleY(.8)}}
+.bird.sky svg{animation:float 2.6s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes float{50%{transform:translateY(-10px)}}
+.bird.here .tag{background:#fff3a8}
+.say{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);width:max-content;max-width:150px;background:#fff;color:#22402a;border-radius:14px;padding:5px 9px;font-size:.78rem;font-weight:bold;box-shadow:0 3px 0 rgba(0,0,0,.2);animation:bub 2.8s forwards;pointer-events:none}
+.say::after{content:"";position:absolute;left:50%;top:100%;margin-left:-6px;border:6px solid transparent;border-top-color:#fff}
+@keyframes bub{0%{opacity:0;transform:translateX(-50%) scale(.4)}10%,80%{opacity:1;transform:translateX(-50%) scale(1)}100%{opacity:0}}
+.modal{position:fixed;inset:0;background:rgba(10,40,20,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:50;overflow:auto}
+.modal.on{display:flex}
+.res{max-width:440px;width:100%;text-align:center;animation:pop2 .5s}
+@keyframes pop2{from{transform:scale(.6);opacity:0}}
+.stat{display:flex;justify-content:space-between;background:rgba(120,190,100,.18);border-radius:14px;padding:10px 14px;margin:8px 0;font-weight:bold;font-size:1.05rem}
+.big{font-size:2.2rem;color:var(--accent2)}
+.abs{font-size:.9rem;color:var(--muted);margin:6px 0}
+.cf{position:fixed;top:-20px;font-size:22px;animation:fall 3s linear forwards;z-index:60;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.cloud,.sun,h1{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>🐦 Qushlar parvozini boshlaymiz!</h1>
+<p class="sub">Davomat o‘yini · ismingni bos – qushing osmonga uchadi!</p>
+
+<section id="setup" class="panel">
+<b>👩‍🏫 O‘qituvchi: o‘quvchilar ismini kiriting (har bir qatorga bittadan)</b>
+<textarea id="names" aria-label="O‘quvchilar ismlari"></textarea>
+<p class="hint">Ismlar shu qurilmada eslab qolinadi. Har bir ism alohida rangli qushga biriktiriladi.</p>
+<div class="row"><button class="btn g" id="start">▶ Davomatni boshlash</button></div>
+</section>
+
+<section id="game">
+<div class="bar">
+<span class="counter" id="counter">🕊️ 0 / 0</span>
+<span class="row" style="margin:0">
+<button class="btn b" id="sound">🔊 Ovoz: yoqiq</button>
+<button class="btn" id="finish">📊 Natija</button>
+<button class="btn g" id="edit">✏️ Ismlar</button>
+</span>
+</div>
+<div id="stage">
+<div class="sun"></div>
+<div class="cloud" style="top:30px;animation-duration:50s;animation-delay:-10s"></div>
+<div class="cloud" style="top:80px;animation-duration:70s;animation-delay:-40s;transform:scale(.7)"></div>
+<div class="cloud" style="top:12px;animation-duration:60s;animation-delay:-25s;transform:scale(1.2)"></div>
+<div class="canopy" id="canopy"></div>
+<div class="ground">🌸🌼🌷🌻🌺🌼🌸🌷🌻🌺🌼🌸🌷🌻🌺🌼🌸🌷🌻🌺🌼🌸🌷🌻🌺🌼🌸🌷🌻🌺</div>
+<div id="layer"></div>
+</div>
+<p class="hint" style="color:#fff;text-align:center;text-shadow:0 1px 2px #0006">Ismi bosilgan qush uchadi. Adashsangiz – qushni yana bosing, daraxtga qaytadi.</p>
+</section>
+</div>
+
+<div class="modal" id="modal"><div class="panel res">
+<h2 style="margin:0 0 6px">🌟 Davomat natijasi</h2>
+<div class="stat"><span>🐦 Jami o‘quvchilar</span><span id="rT">0</span></div>
+<div class="stat"><span>🕊️ Darsda qatnashayotganlar</span><span id="rH">0</span></div>
+<div class="stat"><span>🌳 Kelmaganlar</span><span id="rA">0</span></div>
+<div class="stat"><span>🌟 Davomat foizi</span><span class="big" id="rP">0%</span></div>
+<div class="abs" id="rN"></div>
+<div class="row">
+<button class="btn g" id="save">💾 Saqlash</button>
+<button class="btn b" id="copy">📋 Nusxalash</button>
+<button class="btn" id="again">🔄 Qayta boshlash</button>
+<button class="btn b" id="close">Yopish</button>
+</div>
+<p class="hint" id="msg"></p>
+<div class="abs" id="hist"></div>
+</div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const COLORS=[["#ff5a5f","#ffd1d3"],["#ffb703","#fff0b3"],["#3b8fe0","#cfe6ff"],["#9b5de5","#e6d4ff"],["#2fa84f","#d2f5da"],["#ff7eb6","#ffe0ee"],["#00c2c7","#c9f7f8"],["#ff8a3d","#ffe0c7"]];
+const DEFAULT="Aziz\nMalika\nJasur\nDilnoza\nSardor\nNigora\nBobur\nZilola\nOybek\nMadina";
+let students=[],soundOn=true,ac=null,ended=false;
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}};
+$("names").value=store.get("qd_names")||DEFAULT;
+
+function chirp(){
+ if(!soundOn)return;
+ try{
+  ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+  const t=ac.currentTime,n=2+Math.floor(Math.random()*3);
+  for(let i=0;i<n;i++){
+   const o=ac.createOscillator(),g=ac.createGain(),s=t+i*.13,f=1800+Math.random()*1400;
+   o.type="sine";o.frequency.setValueAtTime(f,s);o.frequency.exponentialRampToValueAtTime(f*1.6,s+.06);o.frequency.exponentialRampToValueAtTime(f*.9,s+.11);
+   g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.18,s+.02);g.gain.linearRampToValueAtTime(0,s+.12);
+   o.connect(g);g.connect(ac.destination);o.start(s);o.stop(s+.13);
+  }
+ }catch(e){}
+}
+function birdSVG(c){
+ const [a,b]=c;
+ return `<svg viewBox="0 0 56 56" aria-hidden="true"><path d="M8 32 L-2 26 L-1 38 Z" fill="${a}"/><ellipse cx="28" cy="34" rx="19" ry="15" fill="${a}"/><ellipse cx="31" cy="40" rx="12" ry="8" fill="${b}"/><circle cx="38" cy="22" r="11" fill="${a}"/><path d="M47 21 L56 25 L47 29 Z" fill="#ffb21f"/><circle cx="41" cy="20" r="3.6" fill="#fff"/><circle cx="42" cy="20" r="1.8" fill="#222"/><path d="M33 12 Q36 5 40 11" stroke="${a}" stroke-width="3" fill="none" stroke-linecap="round"/><g class="wing"><path d="M26 30 Q10 22 8 42 Q22 46 34 38 Z" fill="${b}" stroke="${a}" stroke-width="2"/></g><path d="M24 48v6M32 48v6" stroke="#e08a00" stroke-width="2.5" stroke-linecap="round"/></svg>`;
+}
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+
+function build(){
+ const L=$("layer");L.innerHTML="";
+ students.forEach((s,i)=>{
+  const el=document.createElement("button");
+  el.className="bird idle";el.style.setProperty("--d",(i%7)*.4+"s");
+  el.setAttribute("aria-label",s.name+" – davomatga belgilash");
+  el.innerHTML=birdSVG(s.color)+`<span class="tag">${esc(s.name)}</span>`;
+  el.onclick=()=>toggle(i);
+  s.el=el;L.appendChild(el);
+ });
+ layout(true);
+}
+function perchPos(i){
+ const W=$("stage").clientWidth,per=Math.max(2,Math.floor((W-10)/80)),row=Math.floor(i/per),col=i%per;
+ const inRow=Math.min(per,students.length-row*per),gap=(W-inRow*72)/(inRow+1);
+ return{x:gap+col*(72+gap),y:190+row*104,per};
+}
+function layout(first){
+ const st=$("stage"),W=st.clientWidth,per=Math.max(2,Math.floor((W-10)/80)),rows=Math.ceil(students.length/per);
+ st.style.height=(200+rows*104+50)+"px";
+ const cv=$("canopy");cv.style.top="150px";
+ cv.previousElementSibling&&0;
+ document.querySelectorAll(".branch").forEach(b=>b.remove());
+ for(let r=0;r<rows;r++){const b=document.createElement("div");b.className="branch";b.style.left="3%";b.style.right="3%";b.style.top=(190+r*104+57)+"px";st.insertBefore(b,$("layer"))}
+ students.forEach((s,i)=>{
+  const el=s.el,p=perchPos(i);
+  el.style.transition=first?"none":"";
+  if(s.here){el.style.left=(s.fx*(W-72))+"px";el.style.top=s.fy+"px"}
+  else{el.style.left=p.x+"px";el.style.top=p.y+"px"}
+ });
+ if(first)requestAnimationFrame(()=>students.forEach(s=>s.el.style.transition=""));
+}
+function toggle(i){
+ const s=students[i],el=s.el,W=$("stage").clientWidth;
+ if(!s.here){
+  s.here=true;s.fx=Math.random();s.fy=20+Math.random()*110;
+  el.classList.remove("idle");el.classList.add("fly","here");
+  el.style.left=(s.fx*(W-72))+"px";el.style.top=s.fy+"px";
+  chirp();
+  const say=document.createElement("div");say.className="say";say.textContent="Men bugun darsdaman!";el.appendChild(say);
+  setTimeout(()=>say.remove(),2900);
+  setTimeout(()=>{if(s.here){el.classList.remove("fly");el.classList.add("sky")}},1800);
+ }else{
+  s.here=false;el.classList.remove("fly","sky","here");
+  const p=perchPos(i);el.style.left=p.x+"px";el.style.top=p.y+"px";
+  setTimeout(()=>{if(!s.here)el.classList.add("idle")},1800);
+ }
+ update();
+ if(students.every(x=>x.here)&&!ended){ended=true;setTimeout(showResult,2200)}
+ if(!students.every(x=>x.here))ended=false;
+}
+function update(){const h=students.filter(s=>s.here).length;$("counter").textContent=`🕊️ ${h} / ${students.length}`}
+function stats(){
+ const T=students.length,H=students.filter(s=>s.here).length;
+ return{T,H,A:T-H,P:T?Math.round(H/T*100):0,absent:students.filter(s=>!s.here).map(s=>s.name)};
+}
+function showResult(){
+ const r=stats();
+ $("rT").textContent=r.T;$("rH").textContent=r.H;$("rA").textContent=r.A;$("rP").textContent=r.P+"%";
+ $("rN").textContent=r.A?"🌳 Kelmaganlar: "+r.absent.join(", "):"🎉 Hamma darsda! Ofarin!";
+ $("msg").textContent="";renderHist();$("modal").classList.add("on");
+ if(r.P>=80)confetti();
+}
+function confetti(){const e=["🎉","⭐","🌟","🐦","🌸","✨"];for(let i=0;i<24;i++){const c=document.createElement("div");c.className="cf";c.textContent=e[i%e.length];c.style.left=Math.random()*100+"vw";c.style.animationDelay=Math.random()*1.2+"s";document.body.appendChild(c);setTimeout(()=>c.remove(),4500)}}
+function report(){
+ const r=stats();
+ return `Davomat – ${new Date().toLocaleString("uz-UZ")}\nJami: ${r.T}\nDarsda: ${r.H}\nKelmagan: ${r.A}${r.A?" ("+r.absent.join(", ")+")":""}\nDavomat: ${r.P}%`;
+}
+function history(){try{return JSON.parse(store.get("qd_hist")||"[]")}catch(e){return[]}}
+function renderHist(){
+ const h=history().slice(-5).reverse();
+ $("hist").innerHTML=h.length?"<b>Saqlangan natijalar:</b><br>"+h.map(x=>`${esc(x.d)} — ${x.H}/${x.T} (${x.P}%)`).join("<br>"):"";
+}
+$("save").onclick=()=>{
+ const r=stats(),h=history();
+ h.push({d:new Date().toLocaleString("uz-UZ"),T:r.T,H:r.H,P:r.P,A:r.absent});
+ $("msg").textContent=store.set("qd_hist",JSON.stringify(h.slice(-30)))?"✅ Natija saqlandi!":"⚠️ Bu brauzerda saqlab bo‘lmadi. Nusxalash tugmasidan foydalaning.";
+ renderHist();
+};
+$("copy").onclick=async()=>{
+ const t=report();
+ try{await navigator.clipboard.writeText(t);$("msg").textContent="📋 Nusxalandi!"}
+ catch(e){const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand("copy")}catch(x){}ta.remove();$("msg").textContent=ok?"📋 Nusxalandi!":t}
+};
+function begin(){
+ const list=$("names").value.split("\n").map(s=>s.trim()).filter(Boolean).slice(0,60);
+ if(!list.length){alert("Kamida bitta ism kiriting!");return}
+ store.set("qd_names",list.join("\n"));
+ students=list.map((n,i)=>({name:n,color:COLORS[i%COLORS.length],here:false}));
+ ended=false;
+ $("setup").style.display="none";$("game").style.display="block";
+ build();update();chirp();
+}
+$("start").onclick=begin;
+$("edit").onclick=()=>{$("game").style.display="none";$("setup").style.display="block"};
+$("finish").onclick=showResult;
+$("close").onclick=()=>$("modal").classList.remove("on");
+$("again").onclick=()=>{$("modal").classList.remove("on");begin()};
+$("sound").onclick=()=>{soundOn=!soundOn;$("sound").textContent=soundOn?"🔊 Ovoz: yoqiq":"🔇 Ovoz: oʻchiq";if(soundOn)chirp()};
+addEventListener("resize",()=>{if(students.length)layout(false)});
+</script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mehnatkash dehqonlar — so‘z turkumlari o‘yini</title>
+<style>
+:root{--green:#2e7d32;--soil:#8d5524;--gold:#ffd54f;--sky:#bde8ff}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(#bde8ff 0 36%,#d9f0b0 36% 100%);color:#243322;min-height:100vh}
+header{text-align:center;padding:18px 12px 8px}
+h1{margin:0;color:#245b28;font-size:clamp(24px,5vw,38px);text-shadow:1px 2px #fff}
+.subtitle{margin:8px 0;font-weight:bold}
+main{max-width:1100px;margin:auto;padding:10px 14px 30px}
+.question-panel{background:#fffdf2;border:3px solid #d49b36;border-radius:18px;padding:16px;margin:10px auto 16px;box-shadow:0 5px 0 #a66b20;text-align:center;max-width:850px}
+.question-panel h2{margin:0 0 10px;color:#7a4819;font-size:20px}
+#question{font-size:clamp(17px,3vw,22px);font-weight:bold;min-height:52px;display:grid;place-items:center}
+.answers{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.answer{border:0;border-radius:12px;padding:12px 20px;background:#3479c5;color:white;font-size:17px;font-weight:bold;cursor:pointer;min-width:145px;box-shadow:0 4px #20538a}
+.answer:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.answer:disabled{opacity:.5;cursor:not-allowed}
+#feedback{min-height:26px;margin-top:12px;font-weight:bold}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.field{position:relative;min-height:350px;border:4px solid #6b9e36;border-radius:16px;overflow:hidden;background:linear-gradient(#a7d77b 0 23%,#95602f 23% 100%);box-shadow:inset 0 0 0 3px #d2ef9b}
+.field h3{margin:0;padding:10px 5px;text-align:center;background:#e7f5c8;color:#315c1e;font-size:19px}
+.crop{font-size:32px;text-align:center;letter-spacing:8px;padding-top:10px;min-height:65px}
+.rows{position:absolute;left:0;right:0;bottom:18px;height:150px;background:repeating-linear-gradient(0deg,#7c4825 0 15px,#a66a34 15px 22px);opacity:.75}
+.farmer-track{position:absolute;left:8px;right:8px;bottom:35px;height:115px;display:flex;align-items:flex-end;justify-content:flex-start}
+.farmer{position:relative;z-index:2;width:65px;height:105px;transition:transform .65s ease-in-out;transform:translateX(0)}
+.head{position:absolute;top:0;left:19px;width:30px;height:30px;border-radius:50%;background:#d99b68;border:2px solid #754b2c}
+.hat{position:absolute;top:-7px;left:12px;width:44px;height:12px;border-radius:50%;background:#e6b83e;border:2px solid #8b6420;z-index:2}
+.body{position:absolute;top:31px;left:14px;width:40px;height:42px;border-radius:10px 10px 4px 4px;background:var(--shirt,#3b83bd);border:2px solid #294c62}
+.arm{position:absolute;top:37px;left:5px;width:13px;height:35px;background:#d99b68;border-radius:10px;transform:rotate(22deg);transform-origin:top}
+.arm.right{left:49px;transform:rotate(-25deg)}
+.leg{position:absolute;top:69px;left:20px;width:12px;height:31px;background:#303d52;border-radius:8px;transform-origin:top;animation:walk .5s infinite alternate}
+.leg.right{left:39px;animation-delay:.25s}
+@keyframes walk{from{transform:rotate(-13deg)}to{transform:rotate(18deg)}}
+.farmer.still .leg{animation-play-state:paused}
+.basket{position:absolute;bottom:0;left:48px;font-size:22px}
+.finish{position:absolute;right:8px;bottom:22px;font-size:26px}
+.score{position:absolute;top:58px;right:9px;background:#fff9d9;border-radius:10px;padding:5px 8px;font-weight:bold;color:#54340d}
+.progress{position:absolute;left:8px;right:8px;top:95px;height:10px;background:#e6e6e6;border-radius:10px;overflow:hidden}
+.bar{height:100%;width:0;background:#ffca28;transition:width .3s}
+.controls{text-align:center;margin:18px 0}
+.control-btn{border:0;border-radius:10px;padding:12px 20px;margin:4px;background:#2e7d32;color:#fff;font-weight:bold;font-size:16px;cursor:pointer}
+.control-btn.secondary{background:#586b78}
+#result{display:none;text-align:center;background:#fff7d6;border:3px solid #e2ad32;border-radius:18px;padding:18px;margin:16px auto;max-width:700px;font-size:20px;font-weight:bold}
+.note{text-align:center;font-size:13px;color:#35512d;margin:12px}
+@media(max-width:700px){.fields{grid-template-columns:1fr}.field{min-height:300px}.farmer-track{bottom:27px}.score{top:53px}.progress{top:88px}}
+</style>
+</head>
+<body>
+<header>
+<h1>🌾 MEHNATKASH DEHQONLAR 🥕</h1>
+<div class="subtitle">So‘z turkumlari bo‘yicha bilimlar bellashuvi</div>
+</header>
+<main>
+<section class="question-panel">
+<h2>📚 Savolga javob bering — to‘g‘ri javob dehqoningizni bir qadam oldinga olib boradi!</h2>
+<div id="question">“Kitob” so‘zi qaysi so‘z turkumiga kiradi?</div>
+<div class="answers" id="answers">
+<button class="answer" onclick="answer(0)">A) Ot</button>
+<button class="answer" onclick="answer(1)">B) Fe’l</button>
+</div>
+<div id="feedback" aria-live="polite">Dehqonlardan birini tanlang va javob bering.</div>
+</section>
+
+<section class="fields" aria-label="Uch dehqonning dalalari">
+<div class="field" id="field0">
+<h3>🥕 1-dehqon — SABZI</h3><div class="crop">🥕 🥕 🥕 🥕</div><div class="score" id="score0">0 / 10</div><div class="progress"><div class="bar" id="bar0"></div></div>
+<div class="rows"></div><div class="farmer-track"><div class="farmer still" id="farmer0" style="--shirt:#3b83bd"><div class="hat"></div><div class="head"></div><div class="body"></div><div class="arm"></div><div class="arm right"></div><div class="leg"></div><div class="leg right"></div><div class="basket">🧺</div></div></div><div class="finish">🏁</div>
+</div>
+<div class="field" id="field1">
+<h3>🌱 2-dehqon — SHOLG‘OM</h3><div class="crop">🌱 🌱 🌱 🌱</div><div class="score" id="score1">0 / 10</div><div class="progress"><div class="bar" id="bar1"></div></div>
+<div class="rows"></div><div class="farmer-track"><div class="farmer still" id="farmer1" style="--shirt:#d45b4c"><div class="hat"></div><div class="head"></div><div class="body"></div><div class="arm"></div><div class="arm right"></div><div class="leg"></div><div class="leg right"></div><div class="basket">🧺</div></div></div><div class="finish">🏁</div>
+</div>
+<div class="field" id="field2">
+<h3>🥔 3-dehqon — KARTOSHKA</h3><div class="crop">🥔 🥔 🥔 🥔</div><div class="score" id="score2">0 / 10</div><div class="progress"><div class="bar" id="bar2"></div></div>
+<div class="rows"></div><div class="farmer-track"><div class="farmer still" id="farmer2" style="--shirt:#8b61b5"><div class="hat"></div><div class="head"></div><div class="body"></div><div class="arm"></div><div class="arm right"></div><div class="leg"></div><div class="leg right"></div><div class="basket">🧺</div></div></div><div class="finish">🏁</div>
+</div>
+</section>
+<div class="controls">
+<button class="control-btn" onclick="chooseFarmer(0)">🥕 Sabzi dehqoni javob beradi</button>
+<button class="control-btn" onclick="chooseFarmer(1)">🌱 Sholg‘om dehqoni javob beradi</button>
+<button class="control-btn" onclick="chooseFarmer(2)">🥔 Kartoshka dehqoni javob beradi</button>
+</div>
+<div id="result"></div>
+<div class="controls"><button class="control-btn secondary" onclick="resetGame()">🔄 O‘yinni qayta boshlash</button></div>
+<div class="note">Qoidasi: avval javob beradigan dehqonni tanlang, so‘ng ikki variantdan birini bosing. Har bir to‘g‘ri javob — bir qadam. Kim 10 ta to‘g‘ri javobga birinchi erishsa, g‘olib bo‘ladi.</div>
+</main>
+<script>
+let questions = [
+["“Daraxt” so‘zi qaysi so‘z turkumiga kiradi?",["Ot","Sifat"],0],
+["“Chiroyli” so‘zi qaysi so‘z turkumiga kiradi?",["Ravish","Sifat"],1],
+["“Yugurdi” so‘zi qaysi so‘z turkumiga kiradi?",["Fe’l","Ot"],0],
+["“Beshta” so‘zi qaysi so‘z turkumiga kiradi?",["Olmosh","Son"],1],
+["“Men” so‘zi qaysi so‘z turkumiga kiradi?",["Olmosh","Sifat"],0],
+["“Tez” so‘zi “tez yurdi” birikmasida qaysi turkum?",["Ravish","Fe’l"],0],
+["“Va” qanday so‘z turkumiga mansub?",["Mustaqil so‘z","Yordamchi so‘z"],1],
+["“Ammo” qanday so‘z turkumiga mansub?",["Bog‘lovchi","Ko‘makchi"],0],
+["“Kitobni” so‘zidagi -ni qo‘shimchasi qaysi kelishikni bildiradi?",["Jo‘nalish","Tushum"],1],
+["“Uyga” so‘zidagi -ga qo‘shimchasi qaysi kelishikni bildiradi?",["Jo‘nalish","O‘rin-payt"],0],
+["“O‘qimoq” so‘zi qaysi turkumga kiradi?",["Fe’l","Ot"],0],
+["“Oppoq” so‘zi qaysi turkumga kiradi?",["Sifat","Son"],0],
+["“Bugun” so‘zi “Bugun kelaman” gapida qaysi turkum?",["Ravish","Olmosh"],0],
+["“Uchov” so‘zi qaysi turkumga kiradi?",["Son","Sifat"],0],
+["“Bilan” so‘zi “do‘stim bilan” birikmasida qanday so‘z?",["Bog‘lovchi","Ko‘makchi"],1],
+["“Eh!” qanday birlik?",["Undov so‘z","Taqlid so‘z"],0],
+["“Gurs-gurs” qaysi turkumga kiradi?",["Taqlid so‘z","Undov so‘z"],0],
+["“Faqat” qanday so‘z turkumiga mansub?",["Yuklama","Ot"],0],
+["“Yozuvchi” so‘zi qanday yasalgan?",["Fe’ldan yasalgan ot","Sifat"],0],
+["“Yaxshilik” so‘zi qaysi turkumga kiradi?",["Ot","Ravish"],0]
+];
+let scores=[0,0,0], current=0, activeFarmer=0, locked=false, finished=false;
+function renderQuestion(){
+ const q=questions[current%questions.length];
+ document.getElementById("question").textContent=(current+1)+". "+q[0];
+ const a=document.getElementById("answers"); a.innerHTML="";
+ q[1].forEach((v,i)=>{const b=document.createElement("button");b.className="answer";b.textContent=(i===0?"A) ":"B) ")+v;b.onclick=()=>answer(i);a.appendChild(b)});
+ document.getElementById("feedback").textContent="Javob beradigan dehqonni tanlang.";
+}
+function chooseFarmer(i){if(finished)return;activeFarmer=i;document.getElementById("feedback").textContent=["🥕 Sabzi","🌱 Sholg‘om","🥔 Kartoshka"][i]+" dehqoni javob bermoqda. Variantni tanlang!";}
+function answer(i){
+ if(finished||locked)return;
+ locked=true;
+ const q=questions[current%questions.length], good=i===q[2];
+ if(good){
+  scores[activeFarmer]++;
+  const f=document.getElementById("farmer"+activeFarmer);
+  f.classList.remove("still");
+  const track=document.querySelectorAll(".farmer-track")[activeFarmer];
+  const max=Math.max(0,track.clientWidth-72);
+  f.style.transform="translateX("+Math.min(max,scores[activeFarmer]*max/10)+"px)";
+  document.getElementById("score"+activeFarmer).textContent=scores[activeFarmer]+" / 10";
+  document.getElementById("bar"+activeFarmer).style.width=(scores[activeFarmer]*10)+"%";
+  document.getElementById("feedback").textContent="✅ To‘g‘ri! Dehqon bir qadam oldinga yurdi va hosilini yig‘moqda.";
+ }else{
+  document.getElementById("feedback").textContent="❌ Noto‘g‘ri javob. Bu safar qadam berilmadi. Keyingi savolga o‘tamiz.";
+ }
+ document.querySelectorAll(".answer").forEach(b=>b.disabled=true);
+ if(scores[activeFarmer]>=10){
+  finished=true;
+  const names=["Sabzi dehqoni","Sholg‘om dehqoni","Kartoshka dehqoni"];
+  document.getElementById("result").style.display="block";
+  document.getElementById("result").textContent="🏆 G‘OLIB: "+names[activeFarmer]+"! U 10 ta savolga to‘g‘ri javob berib, hosilini birinchi bo‘lib yig‘ib oldi. “Eng mehnatkash dehqon” unvoni unga beriladi!";
+  document.getElementById("feedback").textContent="🎉 O‘yin yakunlandi!";
+  return;
+ }
+ setTimeout(()=>{current++;locked=false;renderQuestion()},1300);
+}
+function resetGame(){
+ scores=[0,0,0];current=0;activeFarmer=0;locked=false;finished=false;
+ for(let i=0;i<3;i++){document.getElementById("score"+i).textContent="0 / 10";document.getElementById("bar"+i).style.width="0";const f=document.getElementById("farmer"+i);f.style.transform="translateX(0)";f.classList.add("still");}
+ document.getElementById("result").style.display="none";renderQuestion();
+}
+renderQuestion();
+
+function applyAdapt(d){
+  if(d&&Array.isArray(d.questions)&&d.questions.length>=5){
+    questions=d.questions;
+    resetGame();
+  }
+}
+try{
+  const aid=new URLSearchParams(location.search).get("adaptId");
+  if(aid){const raw=localStorage.getItem("metod_bank_game_adapt_"+aid);if(raw)applyAdapt(JSON.parse(raw));}
+}catch(e){}
+window.addEventListener("message",function(ev){
+  if(ev.origin!==location.origin)return;
+  if(ev.data&&ev.data.type==="METOD_BANK_ADAPT"&&ev.data.payload){applyAdapt(ev.data.payload);}
+});
+</script>
+</body>
+</html>
+
